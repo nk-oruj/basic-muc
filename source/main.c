@@ -13,37 +13,37 @@
 
 #define CLIENT_POOL_MAX 128
 
-typedef struct sockaddr 	sockaddr;
-typedef struct sockaddr_in 	sockaddr_in;
+typedef struct sockaddr sockaddr;
+typedef struct sockaddr_in sockaddr_in;
 
 struct client_pool;
 
 typedef struct
 {
-	int 			id;
-	int 			on;
-	int 			desc;
-	sockaddr_in		addr;
-	struct client_pool 	*pool;
+	int id;
+	int on;
+	int desc;
+	sockaddr_in addr;
+	struct client_pool *pool;
 }
 client;
 
 typedef struct client_pool
 {
-	client	clients[CLIENT_POOL_MAX];
+	client clients[CLIENT_POOL_MAX];
 	int	size;
 }
 client_pool;
 
 void* client_handler (void* params)
 {
-	client		*this_client;
+	client *this_client;
 
-	char 		buffer[4096];
-	short 		buffer_length;
+	char buffer[4096];
+	short buffer_length;
 
-	char 		client_addr[32];
-	char 		client_host[64];
+	char client_addr[32];
+	char client_host[64];
 
 	this_client = (client*)params;
 
@@ -54,13 +54,13 @@ void* client_handler (void* params)
 
 	char banner[] = 
 		"\033[90m\n\n"
-		"    :::       ::: :::    :::     ::: ::::::::::: ::: ::::::::         :::    ::: :::::::::   :::::::::      \n"
-		"    :+:       :+: :+:    :+:   :+: :+:   :+:     :+ :+:    :+:        :+:    :+: :+:    :+: :+:     :+:     \n"
-		"    +:+       +:+ +:+    +:+  +:+   +:+  +:+        +:+               +:+    +:+ +:+    +:+        +:+      \n"
-		"    +#+  +:+  +#+ +#++:++#++ +#++:++#++: +#+        +#++:++#++        +#+    +:+ +#++:++#+        +#+       \n"
-		"    +#+ +#+#+ +#+ +#+    +#+ +#+     +#+ +#+               +#+        +#+    +#+ +#+            +#+         \n"
-        "     #+#+# #+#+#  #+#    #+# #+#     #+# #+#        #+#    #+#        #+#    #+# #+#                        \n"
-        "      ###   ###   ###    ### ###     ### ###         ########          ########  ###            ###         \n"
+		"\033[38;2;225;190;115m    :::       ::: :::    :::     ::: ::::::::::: ::: ::::::::         :::    ::: :::::::::   :::::::::      \n"
+		"\033[38;2;224;169;103m    :+:       :+: :+:    :+:   :+: :+:   :+:     :+ :+:    :+:        :+:    :+: :+:    :+: :+:     :+:     \n"
+		"\033[38;2;223;144;88m    +:+       +:+ +:+    +:+  +:+   +:+  +:+        +:+               +:+    +:+ +:+    +:+        +:+      \n"
+		"\033[38;2;223;115;73m    +#+  +:+  +#+ +#++:++#++ +#++:++#++: +#+        +#++:++#++        +#+    +:+ +#++:++#+        +#+       \n"
+		"\033[38;2;223;81;58m    +#+ +#+#+ +#+ +#+    +#+ +#+     +#+ +#+               +#+        +#+    +#+ +#+            +#+         \n"
+        "\033[38;2;223;45;42m     #+#+# #+#+#  #+#    #+# #+#     #+# #+#        #+#    #+#        #+#    #+# #+#                        \n"
+        "\033[38;2;220;30;49m      ###   ###   ###    ### ###     ### ###         ########          ########  ###            ###         \n"
 		"\n\n\033[0m";
 
 	write(this_client->desc, banner, sizeof(banner) - 1);
@@ -70,9 +70,9 @@ void* client_handler (void* params)
 		if (this_client->id == i) continue;
 		if (this_client->pool->clients[i].on == 0) continue;
 
-		write(this_client->pool->clients[i].desc, "> \033[32m", 7);
+		write(this_client->pool->clients[i].desc, "\033[32m", 5);
 		write(this_client->pool->clients[i].desc, client_host, strlen(client_host));	
-		write(this_client->pool->clients[i].desc, "\033[0m : ", 7);
+		write(this_client->pool->clients[i].desc, "\033[0m ", 5);
 		write(this_client->pool->clients[i].desc, "\033[90m[joined]\033[0m\n", 18);
 	}
 	
@@ -83,9 +83,9 @@ void* client_handler (void* params)
 			if (this_client->id == i) continue;
 			if (this_client->pool->clients[i].on == 0) continue;
 
-			write(this_client->pool->clients[i].desc, "> \033[32m", 7);
+			write(this_client->pool->clients[i].desc, "\033[32m", 5);
 			write(this_client->pool->clients[i].desc, client_host, strlen(client_host));
-			write(this_client->pool->clients[i].desc, "\033[0m : ", 7);
+			write(this_client->pool->clients[i].desc, "\033[0m ", 5);
 			write(this_client->pool->clients[i].desc, buffer, buffer_length);
 		}
 	}
@@ -95,9 +95,9 @@ void* client_handler (void* params)
 		if (this_client->id == i) continue;
 		if (this_client->pool->clients[i].on == 0) continue;
 
-		write(this_client->pool->clients[i].desc, "> \033[32m", 7);
+		write(this_client->pool->clients[i].desc, "\033[32m", 5);
 		write(this_client->pool->clients[i].desc, client_host, strlen(client_host));
-		write(this_client->pool->clients[i].desc, "\033[0m : ", 7);
+		write(this_client->pool->clients[i].desc, "\033[0m ", 5);
 		write(this_client->pool->clients[i].desc, "\033[90m[left]\033[0m\n", 16);
 	}
 	
@@ -111,20 +111,20 @@ void* client_handler (void* params)
 
 int main(int argc, char **argv)
 {
-	command_arguments	arguments;
+	command_arguments arguments;
 
-	int			server_socket_port;
-	int 			server_socket_desc;
-	sockaddr_in 		server_socket_addr;
+	int	server_socket_port;
+	int server_socket_desc;
+	sockaddr_in server_socket_addr;
 
-	int			client_socket_size;
-	int			client_socket_desc;
-	sockaddr_in		client_socket_addr;
+	int	client_socket_size;
+	int	client_socket_desc;
+	sockaddr_in	client_socket_addr;
 
-	pthread_t 		thread_id;
+	pthread_t thread_id;
 
-	client_pool		main_client_pool;
-	client			*current_client;
+	client_pool	main_client_pool;
+	client *current_client;
 
 	if (command_parse_arguments(argc, argv, &arguments) < 0)
 	{
